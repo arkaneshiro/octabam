@@ -1111,7 +1111,9 @@ effect's own DSP: the id's two dispatch words stay the pristine image's
 (stock init/proc, on FX1 and FX2), the descriptor is cloned as usual, and
 the module's `DspSection` is code reached through its `DspHook`s only (at
 least one is required; no `init`/`proc` labels). It is placed on its
-`payloads` like a hooked section. `verify_replaces` checks the dispatch
+`payloads` like a hooked section. A module whose change is all on the
+ColdFire declares no `DspSection` at all and takes no DSP words, so it
+fits a remix that harvests nothing (DELAY PINGPONG over stock DELAY). `verify_replaces` checks the dispatch
 words; `make cycles` does not price the section, since stock's code runs
 there. A `stock_dsp` module cannot be the remix's fallback.
 

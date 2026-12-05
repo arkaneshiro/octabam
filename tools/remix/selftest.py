@@ -1068,6 +1068,7 @@ def main():
                                   "cxosc", "cxosc-core",
                                   "screen", "screen-usb")},  # CX OSC (+ CORE handoff); ColdFire, no DSP words
              "v06-rig": ("PLATE REV",),   # the stock effects but PLATE REV
+             "pingpong": (),   # octabam with DELAY PINGPONG (stock DELAY's DSP): every stock effect kept
              "trackpatterns": (),   # pgstath's ColdFire module on the stock effects, no DSP words
              "trackpatterns-core": (),   # TRACK PATTERNS on the core modules and the 14 stock effects, which gives up nothing
              "free-loop": (),   # FREE LOOP: ColdFire, no DSP words, on the 14 stock effects
@@ -1130,6 +1131,7 @@ def main():
              "euclid": ("SPATIALIZER", "FLANGER", "CHORUS", "COMB FILTER"),
              "rig": _rig,
              "character-txtr": _rig,   # octabam-bus with the TXTR station
+             "pingpong-bus": _rig,   # octabam-bus with DELAY PINGPONG on T8
              "octabam-bus": _rig,   # FX1 lists only the three stations: the 13 stock effects give up their DSP code (FX2 is locked, so no row for the reverbs)
              "stations-fx2": _rig}
     for _n in registry.remix_names():

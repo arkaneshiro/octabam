@@ -1918,8 +1918,10 @@ class Module:
                     f"0x{self.menu.fx2_id:02x} is not a stock effect's -- a "
                     f"replacement must carry the id it replaces, or the stock "
                     f"effect stays and yours is a separate row")
+        # A stock_dsp module with no DspSection is a ColdFire-only change to a stock
+        # row (DELAY PINGPONG: stock DELAY's DSP is a passthrough it keeps).
         if self.menu is not None and self.menu.stock_dsp and (
-                self.dsp is None or not self.dsp.hooks):
+                self.dsp is not None and not self.dsp.hooks):
             raise ValueError(f"{self.name}: stock_dsp keeps {self.menu.replaces}'s "
                              f"dispatch entry, so its DspSection is reached only "
                              f"through DspHooks and must declare at least one")

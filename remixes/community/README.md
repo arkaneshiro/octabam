@@ -5,3 +5,6 @@ A contributor's own selection of modules for a card: the image they flashed, or 
 | remix | contains |
 |---|---|
 | [`cxosc-core`](cxosc-core/README.md) | CORE + REMIX SWITCH + CX OSC and SEQ on the 14 stock effects. |
+| [`pingpong`](pingpong/README.md) | octabam with DELAY PINGPONG in place of the stock DELAY: X a signed knob, 0 and 1 stock OFF and ON, 2..63 the input slides right, -1..-64 a cross blend. |
+| [`pingpong-bus`](pingpong-bus/README.md) | octabam-bus with DELAY PINGPONG in place of the stock DELAY on T8: X a signed knob, 0 and 1 stock OFF and ON, 2..63 the input slides right, -1..-64 a cross blend. |
+| [`pingpong-verbs`](pingpong-verbs/README.md) | octabam-verbs with DELAY PINGPONG in place of the stock DELAY: X a signed knob, 0 and 1 stock OFF and ON, 2..63 the input slides right, -1..-64 a cross blend. |

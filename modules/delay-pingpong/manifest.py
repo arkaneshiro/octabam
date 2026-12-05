@@ -5,15 +5,15 @@ OS with its X intact. 2..63 keep the full cross and slide the signal written int
 on the right only; the crossed read-back then starts the repeats on the left, so a mono source
 ping-pongs. -1..-64 blend each side's repeats into the other: -1 barely, -32 mono, -64 nearly swapped,
 on a curve that gives most of the knob to the two ends (x_curve.py).
-The stock DELAY routine, rings and DSP passthrough are kept. One detour at stock's X test takes stock's
-swapped tap loop for stored 1..63, one blends the read-back for stored 64..127 (-64..-1), and one replaces
+The stock DELAY routine and rings are kept, and id 8 dispatches stock DELAY's own DSP code (stock_dsp).
+One detour at stock's X test takes stock's swapped tap loop for stored 1..63, one blends the read-back for stored 64..127 (-64..-1), and one replaces
 the mix/feedback loop for stored 2..63 with the slide folded into the SEND gain ramps. X's slot draws and
 turns the stored byte as the signed value.
 """
 
 from remix.stock import DELAY_KEEP_END, DELAY_TABLE_END
-from remix.schema import (Gate, Category, BusRole, Detour, DspSection, Evidence,
-                          Harness, Keep, Kind, Level, Linked, MenuEntry, Module, Param, YBase)
+from remix.schema import (Gate, Category, Detour, Evidence,
+                          Harness, Keep, Kind, Level, Linked, MenuEntry, Module, Param)
 
 _TIME_A = 0x4003c718                # stock DELAY TIME's formatter: draws the value + 1 (1-128)
 _SWITCH = dict(formatter_word=0x4003c14c, widget_word=0x400477d4, word_12a=0)   # stock DELAY's OFF/ON switch
@@ -44,6 +44,7 @@ MODULE = Module(
         abbr=b"DEL",
         fullname=b"DELAY",
         build_tag=False,
+        stock_dsp=True,
     ),
     params=(
         # Every slot but X keeps stock DELAY's own descriptor words. TIME's formatter draws 1-128 and the
@@ -64,14 +65,6 @@ MODULE = Module(
         Param(b"SYNC", 1, active=True, **_SWITCH, doc="tempo sync"),
         Param(b"LOCK", 0, active=True, **_SWITCH, doc="repeater"),
         Param(b"PASS", 0, active=True, **_SWITCH, doc="dry through in LOCK"),
-    ),
-    dsp=DspSection(
-        asm="modules/delay-pingpong/passthrough.asm",
-        priority=29,
-        bus_role=BusRole.NONE,
-        ybase=YBase.NEVER,
-        r7_latch_slot=None,
-        gate_label=None,
     ),
     linked=(Linked("dpp", "modules/delay-pingpong/hook.s", cpu="5475", dram=True),),
     detours=(Detour(0x4000365c, H("4a154be800a06746"), "dpp", "dpp_xtest",

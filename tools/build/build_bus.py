@@ -3106,7 +3106,7 @@ mkgo:""",
         # It MAY also declare its own DEV repro hooks below -- the generic version of the arms the three
         # core sources have at the top of main().
         for _k in CARRIED + [k for k in HOOKED if tag in _MODS[k].dsp.payloads]:
-            if _k in STOCK_DSP and tag not in _MODS[_k].dsp.payloads:
+            if _k in STOCK_DSP and (_MODS[_k].dsp is None or tag not in _MODS[_k].dsp.payloads):
                 continue
             if _k not in _texts and _k in ASM_SRC:
                 _src_k = pathlib.Path(ASM_SRC[_k]).read_text()

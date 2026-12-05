@@ -18,6 +18,9 @@ byte stores 0..63 as itself and −64..−1 as 64..127:
   48, 63. PERSONALIZE's FUNC+encoder OFF leaves the plain turn.
 - A stock OS opening a project saved here reads any X but 0 as ON.
 
+The change is all on the ColdFire: id 8 keeps stock DELAY's own DSP code (`MenuEntry.stock_dsp`),
+so the module takes no DSP words and fits a remix that keeps every stock effect.
+
 Seams, all detours:
 
 - 0x4000365c, stock's X test: stored 1..63 takes stock's own swapped tap loop, 0 and 64..127

@@ -1,0 +1,54 @@
+"""pingpong-bus -- octabam-bus with DELAY PINGPONG in place of the stock DELAY. As octabam-bus: the core ColdFire modules plus the delay and reverb bus.
+
+CORE and the extra ColdFire modules of octabam (OCTA303, CX OSC, MORPH, REC THRESHOLD, BUFFER SAVER,
+COPY PROJECT, RND NAME, SEQ, FX2 LOCK, TRACK PATTERNS, SCALES, VARISPEED, CHORDS FACTORY
+with PAGES, SCREEN, SLOW LFO, BAR LED, REC CS1 SKIP, STEM REC) with the bus effects: BusDelay on T1's FX2, BusVerb on T5's FX2,
+SEND on every other track's FX2, the stock DELAY on T8, TEMPO SYNC, TEMPO BUS, MODE
+DEFAULTS, RIG HOSTS and FX2 LOCK, and LOFI AMF FIX. USB is MAIN CUE.
+
+FX1 lists SPECTRUM, CHARACTER and MODULATION. The 13 stock effects give up their DSP
+code: the servers, SEND, the stations and LOAD METER's DSP half run from internal P, with
+no window pins. The three stock reverbs have no chooser row: FX2 is locked and BusVerb
+replaces them.
+"""
+
+from remix.schema import Pin, Evidence, Level, Remix
+
+CORE = ("BRAIN", "STORE", "KITS", "MIDI SCENES", "SCENES P2", "PLOCKS P2", "EVENTS",
+        "CC MAP", "CC FEEDBACK", "USB",
+        "RECORDER LOOP FIX", "BATCH_BUGFIXES", "ERASE_EMPTY_TRIGLESS_LOCKS",
+        "QUANTIZE_LIVE_REC_TOGGLE", "REC_TRIG_MUTE", "MUTE_MODES", "PATTERN MUTE",
+        "SCALE QUANTIZER", "TUNER", "DIRECT_JUMP_KYOTI", "RELOAD_FROM_PROJECT", "RLEN PLEN",
+        "ATA WRITE GUARD", "ARR ROW CAP", "BROWSE PATH GUARD", "USB RESET FIX",
+        "LOAD METER", "FRAME GUARD", "REMOTE")
+# The ColdFire modules octabam carries beyond CORE (FX2 LOCK is in MODULES below).
+# Added 7 Nov 2026 (each builds beside the rest; not yet soaked here): SCALES and VARISPEED, as in octabam; CHORDS FACTORY with PAGES, the page
+# key it cycles; SCREEN, SLOW LFO, BAR LED and REC CS1 SKIP.
+# CX OSC with octabam after #1276 (PLACE=DRAM). The 1 Nov USB-audio stall recipe has not been re-run.
+# STEM REC from 2 Dec 2026, as in octabam: its author reports it stable on his MKII after his ColdFire changes.
+COLDFIRE = ("OCTA303", "CX OSC", "MORPH", "REC THRESHOLD", "BUFFER SAVER", "COPY PROJECT",
+            "RND NAME", "SEQ",
+            "TRACK PATTERNS", "SCALES", "VARISPEED",
+            "CHORDS FACTORY", "PAGES", "SCREEN", "SLOW LFO", "BAR LED", "REC CS1 SKIP",
+            "STEM REC")
+
+REMIX = Remix(
+    name="pingpong-bus",
+    image_name="PINGPONG-BUS",
+    family="rig", evidence=(Evidence(Level.EMULATOR, who="arkaneshiro"),),
+    doc="octabam-bus with DELAY PINGPONG in place of the stock DELAY on T8: X a signed knob, 0 and 1 stock OFF and ON, 2..63 the input slides right, -1..-64 a cross blend.",
+    modules=("LOFI AMF FIX", "REVERB SERVER", "DELAY SERVER", "SEND", "SPECTRUM", "CHARACTER", "MODULATION",
+             "TEMPO SYNC", "MODE DEFAULTS", "RIG HOSTS", "TEMPO BUS",
+             "DELAY PINGPONG",   # DELAY's chooser row: T8 hosts it
+             "FX2 LOCK") + CORE + COLDFIRE,   # the chooser cannot change any track's FX2
+    fallback="SEND",
+    hidden=("REVERB SERVER", "DELAY SERVER"),
+    host_slots=(("DELAY SERVER", 2), ("REVERB SERVER", 2)),
+    locked=("REVERB SERVER", "DELAY SERVER"),
+    fx1=("SPECTRUM", "CHARACTER", "MODULATION"),
+    settings={("octabam.usb", "TRACKS"): "PRE", ("octabam.usb", "MAIN"): 1,
+              ("octabam.usb", "CUE"): 1, ("octabam.usb", "MASTER"): 0,
+              ("octabam.usb", "IN"): "OFF",
+              ("kyoti.mute-modes", "PLACE"): Pin("DRAM"),
+              ("ilia.cxosc", "PLACE"): Pin("DRAM")},
+)
